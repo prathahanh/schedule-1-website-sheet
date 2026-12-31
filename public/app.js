@@ -134,7 +134,7 @@ function info(id) {
   if (owner) out.who = owner[0].replace(/_/g, '-');
   return out;
 }
-const GAME_FX = {"giraffying": "Long Faced", "seizure": "Seizure-Inducing", "glowie": "Glowing", "schizophrenic": "Schizophrenia"};
+const GAME_FX = {"giraffying": "Long Faced", "seizure": "Seizure-Inducing", "glowie": "Glowing"};
 const effectName = k => GAME_FX[k] || (D.mix.effects.find(e => e.n.toLowerCase().replace(/[^a-z]/g, '') === k) || {}).n || k;
 
 /* mixing */
