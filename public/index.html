@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharma du Quartier</title>
+<meta name="claude:search" content="QG d'équipe pour le jeu Schedule I : fiches des clients avec trajets sur carte, labo de mélanges, manuel, aide, et suivi partagé des clients, tâches, caisse et stock.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#qg"><img src="logo.svg" alt=""><span><b>PHARMA</b> DU QUARTIER</span></a>
+  <nav>
+    <a href="#qg">QG</a><a href="#clients">Clients</a><a href="#carte">Carte</a><a href="#labo">Labo</a><a href="#orga">Organisation</a><a href="#manuel">Manuel</a><a href="#aide">Aide</a>
+  </nav>
+  <div class="who"><span id="sync" class="pill">connexion…</span><select id="me" aria-label="Qui es-tu"></select></div>
+</header>
+<main id="main"><p class="muted">Chargement…</p></main>
+<footer>QG d'équipe pour le jeu vidéo Schedule I. Tout est fictif.</footer>
+<button id="top" type="button" hidden>▲ Haut</button>
+<div id="toast" role="status" hidden></div>
+<div id="gate" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
