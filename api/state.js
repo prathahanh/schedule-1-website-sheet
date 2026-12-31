@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { createClient } from 'redis';
 
 const COLS = ['members', 'clients', 'tasks', 'stock', 'ledger', 'recipes', 'radio', 'meta'];
 const env = (...names) => process.env[Object.keys(process.env).find(k => names.some(n => k === n || k.endsWith('_' + n)))];
@@ -7,7 +8,21 @@ const TOKEN = env('KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN');
 
 const digest = s => createHash('sha256').update(String(s)).digest();
 
+let client;
+function connected() {
+  if (!client) {
+    const next = createClient({ url: process.env.REDIS_URL, socket: { connectTimeout: 5000, reconnectStrategy: false } });
+    next.on('error', e => { console.error(e); client = undefined; });
+    client = next.connect().then(() => next).catch(e => { client = undefined; throw e; });
+  }
+  return client;
+}
+
 async function redis(commands) {
+  if (process.env.REDIS_URL) {
+    const db = await connected();
+    return Promise.all(commands.map(c => db.sendCommand(c.map(String))));
+  }
   const r = await fetch(`${URL_}/pipeline`, { method: 'POST', headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify(commands) });
   if (!r.ok) throw new Error('redis ' + r.status);
   const out = await r.json();
@@ -29,7 +44,7 @@ export default async function handler(req, res) {
     await new Promise(r => setTimeout(r, 600));
     return res.status(401).json({ error: 'code' });
   }
-  if (!URL_ || !TOKEN) return res.status(503).json({ error: 'no-storage' });
+  if (!process.env.REDIS_URL && (!URL_ || !TOKEN)) return res.status(503).json({ error: 'no-storage' });
   try {
     if (req.method === 'GET') {
       const [v] = await redis([['GET', 'pdq:v']]);
