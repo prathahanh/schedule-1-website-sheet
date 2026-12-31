@@ -1,8 +1,9 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 const COLS = ['members', 'clients', 'tasks', 'stock', 'ledger', 'recipes', 'radio', 'meta'];
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const env = (...names) => process.env[Object.keys(process.env).find(k => names.some(n => k === n || k.endsWith('_' + n)))];
+const URL_ = env('KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL');
+const TOKEN = env('KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN');
 
 const digest = s => createHash('sha256').update(String(s)).digest();
 
